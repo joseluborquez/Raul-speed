@@ -1,7 +1,10 @@
 .main {
   width: 100%;
   max-width: 380px;
-  min-height: 100vh;
+  /* dvh y no vh: en móvil la barra del navegador hace que 100vh sea más
+     alto que lo visible, y con el contenido centrado el formulario
+     quedaba parcialmente fuera de pantalla. */
+  min-height: 100dvh;
   margin: 0 auto;
   padding: 16px;
   display: flex;
@@ -95,4 +98,17 @@
   font-size: var(--fs-sm);
   font-weight: 600;
   color: #f87171;
+}
+
+@media (max-width: 420px) {
+  .main {
+    gap: 24px;
+  }
+  .brand {
+    font-size: var(--fs-3xl);
+    letter-spacing: 2px;
+  }
+  .panel {
+    padding: 22px 18px;
+  }
 }

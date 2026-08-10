@@ -188,11 +188,25 @@ export async function getUsdToClp(): Promise<TipoCambio> {
 // ---------------------------------------------------------------------------
 
 /**
+ * Redondea a la decena más cercana. El tipo de cambio produce cifras como
+ * $13.118, que se ven a medio calcular en la ficha del cotizador, en el
+ * carrito y en el detalle del pedido; el precio que ve el cliente termina
+ * siempre en 0 ($13.120).
+ */
+function redondearADecena(n: number): number {
+  return Math.round(n / 10) * 10;
+}
+
+/**
  * Convierte el costo en JPY a CLP usando solo la tasa de cambio vigente
  * (manual o Banco Central) — sin multiplicadores de margen.
  *
- * Retorna el precio final redondeado al entero más cercano en CLP.
+ * Retorna el precio final redondeado a la decena en CLP. El redondeo va
+ * acá, en el origen, y no en la vista: así el monto que se muestra al
+ * cotizar es exactamente el que se guarda en el pedido y el que se cobra
+ * en la pasarela de pago. Redondear solo al mostrar dejaba la ficha
+ * diciendo $13.120 y el cobro en $13.118.
  */
 export function calcularPrecioClp(precioJpy: number, tipoCambio: number): number {
-  return Math.round(precioJpy * tipoCambio);
+  return redondearADecena(precioJpy * tipoCambio);
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { fmt, redondearAproximado } from "../_components/format";
+import { fmt } from "../_components/format";
 import type { ResultadoCotizacion } from "@/lib/cotizar";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./admin.module.css";
@@ -454,7 +454,7 @@ export default function AdminPage() {
               <div className={styles.priceLabel}>Precio en Peso Chileno</div>
               <div>
                 <span className={styles.priceAmount}>
-                  {fmt(redondearAproximado(resultado.precioRepuestoClp ?? 0))}
+                  {fmt(resultado.precioRepuestoClp ?? 0)}
                 </span>
                 <span className={styles.priceCurrency}>CLP</span>
               </div>

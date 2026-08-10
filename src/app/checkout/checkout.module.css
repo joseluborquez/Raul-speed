@@ -5,7 +5,8 @@
   padding: 18px 32px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 .topbarBrand {
   font-size: var(--fs-4xl);
@@ -70,6 +71,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1;
   min-width: 0;
 }
 .summaryItemPart {
@@ -84,6 +86,7 @@
 .summaryItemName {
   font-size: var(--fs-2xs);
   color: var(--texto-muted);
+  overflow-wrap: anywhere;
 }
 .summaryItemPrice {
   font-size: var(--fs-md);
@@ -97,10 +100,14 @@
 .summaryTotalRow {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding: 6px 0;
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--texto-claro);
+}
+.summaryTotalRow span:last-child {
+  text-align: right;
 }
 .summaryTotalFinal {
   margin-top: 6px;
@@ -299,11 +306,18 @@
 @media (max-width: 520px) {
   .topbar {
     padding: 14px 16px;
-    gap: 10px;
+    gap: 8px 10px;
   }
   .topbarBrand {
     font-size: var(--fs-3xl);
     letter-spacing: 2px;
+  }
+  .topbarDivider {
+    display: none;
+  }
+  .topbarSub {
+    font-size: var(--fs-3xs);
+    letter-spacing: 1px;
   }
   .main {
     padding: 24px 12px 60px;
@@ -320,5 +334,21 @@
   }
   .summaryTotals {
     padding: 14px 16px;
+  }
+  /* La caja de alerta usa márgenes laterales de 24px del panel de
+     escritorio; en móvil se alinea con el resto del contenido. */
+  .envioAlertaBox {
+    margin: 0 16px 18px;
+    padding: 16px;
+  }
+  .errorBox {
+    padding: 16px;
+  }
+  .emptyState {
+    padding: 40px 16px;
+  }
+  .footer {
+    padding: 20px 16px;
+    letter-spacing: 1px;
   }
 }

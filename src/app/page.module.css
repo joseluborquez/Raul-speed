@@ -6,7 +6,8 @@
   padding: 18px 32px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 .topbarBrand {
   font-size: var(--fs-4xl);
@@ -345,6 +346,9 @@
 
 .partInput {
   flex: 1;
+  /* Sin esto el ancho mínimo intrínseco del input empuja el botón
+     "Cotizar" fuera de la tarjeta en pantallas angostas. */
+  min-width: 0;
   background: var(--negro-input);
   border: 1px solid var(--borde);
   border-right: none;
@@ -515,6 +519,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 16px 0;
   border-bottom: 1px solid #1a1a1a;
 }
@@ -527,11 +532,17 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--texto-muted);
+  min-width: 0;
 }
 .infoRow .value {
   font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--texto-claro);
+  text-align: right;
+  min-width: 0;
+  /* Nombres de repuesto largos cortan dentro de su columna en vez de
+     estirar la fila fuera de la tarjeta. */
+  overflow-wrap: anywhere;
 }
 
 /* Envío: título + ícono, compartido entre la tarjeta estándar y la de alerta */
@@ -764,6 +775,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+  flex: 1;
   min-width: 0;
 }
 .cartItemPart {
@@ -843,10 +855,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 8px 0;
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--texto-claro);
+}
+.cartTotalRow span:last-child {
+  text-align: right;
 }
 .cartTotalFinal {
   margin-top: 8px;
@@ -886,11 +902,32 @@
   color: #f87171;
 }
 
-/* Responsive móvil */
+/* Footer */
+.footer {
+  width: 100%;
+  border-top: 1px solid var(--borde);
+  padding: 20px 32px;
+  text-align: center;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--texto-muted);
+  margin-top: auto;
+}
+.footer span {
+  color: var(--rojo);
+}
+
+/* Responsive móvil
+   ---------------------------------------------------------------------
+   Va al final del archivo a propósito: las media queries no suman
+   especificidad, así que cualquier regla suelta escrita más abajo
+   ganaba y dejaba estos ajustes sin efecto. */
 @media (max-width: 520px) {
   .topbar {
     padding: 14px 16px;
-    gap: 10px;
+    gap: 8px 10px;
   }
   .topbarBrand {
     font-size: var(--fs-3xl);
@@ -929,39 +966,81 @@
     font-size: var(--fs-2xs);
   }
 
+  .helpBox,
+  .comoComprarCard {
+    padding: 18px 16px;
+  }
+  .modalCard {
+    padding: 26px 18px;
+  }
+
+  .priceHero {
+    padding: 28px 16px;
+  }
   .priceAmount {
     font-size: var(--fs-7xl);
+  }
+  .priceCurrency {
+    /* "CLP aprox. · IVA incluido" no cabe al lado del monto: baja a su
+       propia línea en vez de desbordar la tarjeta. */
+    display: block;
+    margin-left: 0;
+    margin-top: 6px;
   }
   .infoRows {
     padding: 0 16px;
   }
+  /* Etiqueta y valor uno bajo otro: en dos columnas, un nombre de
+     repuesto largo dejaba la etiqueta aplastada contra el borde. */
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 13px 0;
+  }
+  .infoRow .value {
+    text-align: left;
+  }
+
+  /* Las tarjetas de envío usan márgenes laterales de 28px pensados para
+     la tarjeta de escritorio; en móvil se alinean con el resto. */
+  .envioEstandarCard,
+  .envioAlertaCard,
+  .envioExtraBox {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .envioEstandarCard,
+  .envioAlertaCard {
+    padding: 16px;
+  }
+
   .addRow {
     padding: 4px 16px 20px;
   }
   .cartHeader {
     padding: 16px;
   }
+  /* Carrito: cantidad + precio + eliminar no caben al lado del nombre
+     del repuesto, así que ocupan su propia línea. */
   .cartItem {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
     padding: 12px 16px;
+  }
+  .cartItemRight {
+    justify-content: space-between;
+    gap: 10px;
   }
   .cartTotals {
     padding: 16px;
   }
-}
-
-/* Footer */
-.footer {
-  width: 100%;
-  border-top: 1px solid var(--borde);
-  padding: 20px 32px;
-  text-align: center;
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--texto-muted);
-  margin-top: auto;
-}
-.footer span {
-  color: var(--rojo);
+  .errorBox {
+    padding: 16px;
+  }
+  .footer {
+    padding: 20px 16px;
+    letter-spacing: 1px;
+  }
 }

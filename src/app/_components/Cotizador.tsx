@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { ItemCotizacion } from "@/lib/carrito";
 import type { ResultadoCotizacion } from "@/lib/cotizar";
 import { EnvioAlertaCard, EnvioEstandarCard } from "./EnvioCards";
-import { fmt, redondearAproximado } from "./format";
+import { fmt } from "./format";
 import styles from "../page.module.css";
 
 export function Cotizador({
@@ -144,7 +144,7 @@ export function Cotizador({
             <div className={styles.priceLabel}>Precio en Peso Chileno</div>
             <div>
               <span className={styles.priceAmount}>
-                {fmt(redondearAproximado(resultado.precioRepuestoClp ?? 0))}
+                {fmt(resultado.precioRepuestoClp ?? 0)}
               </span>
               <span className={styles.priceCurrency}>CLP aprox. · IVA incluido</span>
             </div>

@@ -32,7 +32,9 @@
 .topbarNav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
+  min-width: 0;
 }
 .topbarNavLink {
   padding: 8px 14px;
@@ -103,6 +105,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
 /* Tipo de cambio panel */
@@ -117,12 +121,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .tcAutoInfo {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 .tcAutoLabel {
   font-size: var(--fs-3xs);
@@ -141,6 +147,7 @@
   font-size: var(--fs-2xs);
   font-weight: 500;
   color: var(--texto-muted);
+  overflow-wrap: anywhere;
 }
 .btnRefreshTasa {
   background: transparent;
@@ -248,6 +255,9 @@
 }
 .partInput {
   flex: 1;
+  /* Sin esto el ancho mínimo del input (su tamaño intrínseco) empuja el
+     botón "Cotizar" fuera de la tarjeta en pantallas angostas. */
+  min-width: 0;
   background: var(--negro-input);
   border: 1px solid var(--borde);
   border-right: none;
@@ -367,7 +377,15 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
+}
+.resultTop > div {
+  min-width: 0;
+}
+.resultTop h2,
+.resultTop p {
+  overflow-wrap: anywhere;
 }
 .resultTop h2 {
   font-size: var(--fs-xl);
@@ -503,11 +521,13 @@
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--blanco);
+  overflow-wrap: anywhere;
 }
 .pedidoRowMeta {
   font-size: var(--fs-2xs);
   color: var(--texto-muted);
   letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
 }
 .pedidoRowRight {
   display: flex;
@@ -609,12 +629,18 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--texto-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .detailRow .value {
   font-size: var(--fs-base);
   font-weight: 700;
   color: var(--texto-claro);
   text-align: right;
+  min-width: 0;
+  /* Direcciones, correos y nombres de repuesto largos: cortan dentro de la
+     columna en vez de estirar la fila fuera del panel. */
+  overflow-wrap: anywhere;
 }
 .detailRow .value.highlight {
   color: var(--rojo);
@@ -643,6 +669,7 @@
   font-size: var(--fs-md);
   color: var(--texto-muted);
   letter-spacing: 0.3px;
+  overflow-wrap: anywhere;
 }
 .buscadorRow {
   padding: 16px 24px;
@@ -721,85 +748,6 @@
   color: #f87171;
 }
 
-/* Responsive móvil */
-@media (max-width: 520px) {
-  .topbar {
-    padding: 14px 16px;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .topbarBrand {
-    font-size: var(--fs-3xl);
-    letter-spacing: 2px;
-  }
-  .topbarSub {
-    font-size: var(--fs-3xs);
-  }
-  .topbarBadge {
-    font-size: var(--fs-3xs);
-    padding: 3px 8px;
-    letter-spacing: 1px;
-    margin-left: 0;
-  }
-  .topbarDivider {
-    display: none;
-  }
-
-  .tcManualRow {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .tcManualRow label {
-    width: 100%;
-  }
-  .tcManualInput {
-    max-width: none;
-    flex: 1;
-  }
-  .tcUnit {
-    white-space: nowrap;
-  }
-  .btnLimpiarManual {
-    margin-left: auto;
-  }
-
-  .hint {
-    font-size: var(--fs-2xs);
-  }
-
-  .main {
-    padding: 24px 12px 60px;
-    gap: 12px;
-  }
-  .panelHeader {
-    padding: 14px 16px;
-  }
-  .tcBody {
-    padding: 16px;
-  }
-  .details {
-    padding: 0 16px;
-  }
-  .resultTop {
-    padding: 16px;
-  }
-  .priceHero {
-    padding: 24px 16px;
-  }
-  .priceAmount {
-    font-size: var(--fs-6xl);
-  }
-
-  .filtroThresholdGrid {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-  .terminoAddRow,
-  .terminoList {
-    padding: 12px 16px;
-  }
-}
-
 /* Filtro de envío (umbrales + términos) */
 .filtroThresholdGrid {
   display: grid;
@@ -837,18 +785,21 @@
 .filtroThresholdFooter {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   padding: 0 24px 20px;
 }
 
 .terminoAddRow {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--borde);
 }
 .terminoAddInput {
-  flex: 1;
+  flex: 1 1 160px;
+  min-width: 0;
   background: var(--negro-input);
   border: 1px solid var(--borde);
   padding: 10px 14px;
@@ -926,4 +877,193 @@
 }
 .footer a:hover {
   color: var(--rojo);
+}
+
+/* Responsive
+   ---------------------------------------------------------------------
+   Dos cortes, porque las dos cosas dejan de caber en momentos distintos:
+   la barra superior (marca + 5 enlaces + badge + cerrar sesión) se queda
+   sin ancho bastante antes que el contenido, que vive dentro de un panel
+   de 640px. */
+
+/* La nav baja a su propia línea completa y envuelve, en vez de desbordar
+   la pantalla por la derecha (antes "Repuestos" y "Filtros de envío"
+   quedaban cortados fuera del viewport). */
+@media (max-width: 860px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    gap: 10px 12px;
+  }
+  .topbarDivider {
+    display: none;
+  }
+  .topbarNav {
+    order: 3;
+    width: 100%;
+    gap: 2px;
+  }
+  .topbarNavLink {
+    padding: 7px 10px;
+  }
+  .topbarBadge {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 14px 16px;
+  }
+  .topbarBrand {
+    font-size: var(--fs-3xl);
+    letter-spacing: 2px;
+  }
+  .topbarSub {
+    font-size: var(--fs-3xs);
+  }
+  .topbarBadge {
+    font-size: var(--fs-3xs);
+    padding: 3px 8px;
+    letter-spacing: 1px;
+  }
+
+  .tcManualRow {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tcManualRow label {
+    width: 100%;
+  }
+  .tcManualInput {
+    max-width: none;
+    flex: 1;
+  }
+  .tcUnit {
+    white-space: nowrap;
+  }
+  .btnLimpiarManual {
+    margin-left: auto;
+  }
+
+  .hint {
+    font-size: var(--fs-2xs);
+    padding: 12px 16px 16px;
+  }
+
+  .main {
+    padding: 24px 12px 60px;
+    gap: 12px;
+  }
+  .panelHeader {
+    padding: 14px 16px;
+  }
+  .tcBody {
+    padding: 16px;
+  }
+  .details {
+    padding: 0 16px;
+  }
+  .resultTop {
+    padding: 16px;
+  }
+  .priceHero {
+    padding: 24px 16px;
+  }
+  .priceAmount {
+    font-size: var(--fs-6xl);
+  }
+
+  /* Pedidos y solicitudes: el bloque de la derecha (total + badges) no
+     cabe al lado del nombre en un teléfono — antes se salía de la
+     tarjeta y el nombre se partía letra por letra en la columna que
+     quedaba. Ahora la fila se apila. */
+  .pedidoRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .pedidoRowRight {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .pedidoRowTotal {
+    margin-right: auto;
+  }
+  .pedidoDetalle {
+    padding: 14px 0 18px;
+  }
+  .filterRow {
+    padding: 14px 16px;
+  }
+  .emptyMsg {
+    padding: 20px 16px;
+  }
+  .accionError {
+    margin: 0 16px 12px;
+  }
+  .accionesRow {
+    padding: 16px 16px 0;
+  }
+
+  /* Clave y valor uno debajo del otro: en dos columnas, un valor largo
+     (dirección, email, nombre del repuesto) aplastaba la etiqueta. */
+  .detailRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 11px 0;
+  }
+  .detailRow .value {
+    text-align: left;
+  }
+  .estadoSelect {
+    width: 100%;
+  }
+
+  /* Catálogo de repuestos: el control de peso ocupa su propia línea
+     completa en vez de pelear el ancho con el nombre de la pieza. */
+  .repuestoRow {
+    padding: 14px 16px;
+  }
+  .repuestoRowInfo {
+    width: 100%;
+  }
+  .pesoManualControl {
+    width: 100%;
+  }
+  .pesoManualInput {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .buscadorRow {
+    padding: 14px 16px;
+  }
+
+  .filtroThresholdGrid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .filtroThresholdFooter {
+    padding: 0 16px 16px;
+  }
+  .terminoAddRow,
+  .terminoList {
+    padding: 12px 16px;
+  }
+  .terminoEmpty,
+  .terminoCategoriaMsg {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .errorBox {
+    padding: 16px;
+  }
+
+  .footer {
+    padding: 20px 16px;
+    letter-spacing: 1px;
+  }
 }
