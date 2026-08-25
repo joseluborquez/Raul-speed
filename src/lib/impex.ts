@@ -68,6 +68,23 @@ function sinGuiones(pn: string): string {
 }
 
 /**
+ * Compara dos N/P sin guiones tratándolos como la misma pieza si son
+ * iguales, o si uno es el otro con ceros de más al final. Impex a veces
+ * lista la pieza sin el sufijo de diseño "estándar" (ej. "26300-49H01")
+ * mientras el cliente busca con él (ej. "26300-49H01-000") o viceversa —
+ * es el mismo repuesto. Un sufijo con algún dígito que no sea cero (ej.
+ * "-305" vs "-006") NO matchea: esas sí son piezas distintas, que es el
+ * caso que el commit 2ad4378 dejó fuera a propósito.
+ */
+function mismoRepuesto(objetivo: string, candidato: string): boolean {
+  if (objetivo === candidato) return true;
+  const [corto, largo] =
+    objetivo.length < candidato.length ? [objetivo, candidato] : [candidato, objetivo];
+  if (!largo.startsWith(corto)) return false;
+  return /^0+$/.test(largo.slice(corto.length));
+}
+
+/**
  * Devuelve variantes del N/P probando los formatos de guión más comunes
  * en repuestos OEM japoneses:
  * - 2 segmentos (Toyota/Suzuki/Kawasaki): 5 caracteres + resto.
@@ -218,10 +235,11 @@ async function impexApiFetch(partNumber: string): Promise<ResultadoPrecioProveed
   // "53170-MEL" como N/P y sin nombre.
   //
   // Por eso solo cuentan las filas cuyo número, sin guiones, es
-  // exactamente el consultado. Si no queda ninguna, para el cotizador la
-  // pieza no existe (null) y el cliente cae al flujo de solicitud manual,
-  // que es lo correcto para un código incompleto: alguien tiene que
-  // preguntarle cuál de las variantes quiere.
+  // exactamente el consultado (o el mismo con un sufijo de ceros de más o
+  // de menos — ver mismoRepuesto()). Si no queda ninguna, para el
+  // cotizador la pieza no existe (null) y el cliente cae al flujo de
+  // solicitud manual, que es lo correcto para un código incompleto:
+  // alguien tiene que preguntarle cuál de las variantes quiere.
   //
   // Comparar contra `partNumber` sirve para cualquier variante de
   // normalizar(): todas son el mismo código y solo cambian de guiones.
@@ -230,7 +248,7 @@ async function impexApiFetch(partNumber: string): Promise<ResultadoPrecioProveed
     (parte) =>
       !parte.is_discontinued &&
       parte.price_yen > 0 &&
-      sinGuiones(parte.part_no_raw || parte.part || "") === objetivo,
+      mismoRepuesto(objetivo, sinGuiones(parte.part_no_raw || parte.part || "")),
   );
   if (candidatas.length === 0) return null;
 
