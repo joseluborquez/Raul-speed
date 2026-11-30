@@ -115,43 +115,6 @@
   margin-bottom: 24px;
 }
 
-/* ¿No sabes tu número de parte? — mismo estilo de tarjeta que .envioEstandarCard / .envioAlertaCard, contenido centrado */
-.helpBox {
-  background: var(--negro-card);
-  border: 1px solid var(--borde);
-  width: 100%;
-  margin-top: 16px;
-  padding: 18px 20px;
-  text-align: center;
-}
-.helpBox .envioCardTitle {
-  justify-content: center;
-}
-.helpBoxTitle {
-  font-weight: 500;
-  text-transform: uppercase;
-}
-.helpBoxLink {
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: 700;
-  color: #fbbf24;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.helpBoxSub {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--blanco);
-  line-height: 1.5;
-}
-
 /* ¿Cómo comprar tu repuesto importado? */
 .comoComprarCard {
   background: var(--negro-card);
@@ -966,7 +929,6 @@
     font-size: var(--fs-2xs);
   }
 
-  .helpBox,
   .comoComprarCard {
     padding: 18px 16px;
   }

@@ -8,7 +8,6 @@ import { useConfigFiltroEnvio } from "@/lib/useConfigFiltroEnvio";
 import { Carrito } from "./_components/Carrito";
 import { Cotizador } from "./_components/Cotizador";
 import { InfoBoxes } from "./_components/InfoBoxes";
-import { SolicitudModal } from "./_components/SolicitudModal";
 import { WhatsAppFloat } from "./_components/WhatsAppFloat";
 import styles from "./page.module.css";
 
@@ -17,7 +16,6 @@ export default function Home() {
 
   const [items, setItems] = useState<ItemCotizacion[]>([]);
   const [costoLogisticaClp, setCostoLogisticaClp] = useState(0);
-  const [mostrarSolicitud, setMostrarSolicitud] = useState(false);
   const configFiltro = useConfigFiltroEnvio();
 
   function agregarAlCarrito(item: ItemCotizacion) {
@@ -106,14 +104,13 @@ export default function Home() {
 
         {/* Avisos de onboarding SIEMPRE debajo del carrito, para que la
             tarjeta "Repuestos agregados" quede primero al agregar un ítem. */}
-        <InfoBoxes onAbrirSolicitud={() => setMostrarSolicitud(true)} />
+        <InfoBoxes />
       </div>
 
       <footer className={styles.footer}>
         <span>Raulspeed</span> · Importación directa de repuestos originales
       </footer>
 
-      {mostrarSolicitud && <SolicitudModal onClose={() => setMostrarSolicitud(false)} />}
 
       <WhatsAppFloat />
     </>

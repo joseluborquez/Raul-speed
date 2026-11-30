@@ -56,28 +56,6 @@ function ComoComprarBox() {
   );
 }
 
-function HelpBox({ onAbrirSolicitud }: { onAbrirSolicitud: () => void }) {
-  return (
-    <div className={styles.helpBox}>
-      <div className={`${styles.envioCardTitle} ${styles.helpBoxTitle}`}>
-        ¿No sabes tu número de parte?
-      </div>
-      <p className={styles.envioCardText}>
-        <button type="button" className={styles.helpBoxLink} onClick={onAbrirSolicitud}>
-          Déjanos los datos de tu moto aquí
-        </button>{" "}
-        y lo buscamos por ti.
-      </p>
-      <p className={styles.helpBoxSub}>Te respondemos por WhatsApp</p>
-    </div>
-  );
-}
-
-export function InfoBoxes({ onAbrirSolicitud }: { onAbrirSolicitud: () => void }) {
-  return (
-    <>
-      <ComoComprarBox />
-      <HelpBox onAbrirSolicitud={onAbrirSolicitud} />
-    </>
-  );
+export function InfoBoxes() {
+  return <ComoComprarBox />;
 }
