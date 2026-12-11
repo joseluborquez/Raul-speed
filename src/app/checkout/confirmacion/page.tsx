@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { CARRITO_STORAGE_KEY } from "@/lib/carrito";
+import { borrarCarrito } from "@/lib/carrito";
 import styles from "../checkout.module.css";
 
 type Estado = "pendiente" | "pagado" | "fallido" | "expirado" | "reembolsado";
@@ -57,7 +57,7 @@ function ConfirmacionContenido() {
       // fallido o abandonado deja la cotización intacta para reintentar
       // (el checkout ya no lo borra antes de redirigir a la pasarela).
       if (nuevoEstado === "pagado") {
-        sessionStorage.removeItem(CARRITO_STORAGE_KEY);
+        borrarCarrito();
       }
     }
 
@@ -75,7 +75,7 @@ function ConfirmacionContenido() {
     const nuevoEstado = await consultarEstado();
     setEstado(nuevoEstado);
     if (nuevoEstado === "pagado") {
-      sessionStorage.removeItem(CARRITO_STORAGE_KEY);
+      borrarCarrito();
     }
     setReintentando(false);
   }

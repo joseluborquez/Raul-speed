@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CARRITO_STORAGE_KEY, type CarritoStorage } from "@/lib/carrito";
+import { leerCarrito, type CarritoStorage } from "@/lib/carrito";
 import { empresaEnvio, METODO_ENVIO_LABELS, tipoEntrega } from "@/lib/metodoEnvio";
 import { validarRut } from "@/lib/rut";
 import { calcularSobrecargoCarrito } from "@/lib/sobrecargoEnvio";
@@ -106,13 +106,12 @@ export default function CheckoutPage() {
   const pedidoCreadoRef = useRef<{ payload: string; pedidoId: string } | null>(null);
 
   useEffect(() => {
-    // Lectura de I/O externo (sessionStorage) tras el mount: no puede ir en
-    // el initializer de useState porque en SSR no existe sessionStorage, y
+    // Lectura de I/O externo (localStorage) tras el mount: no puede ir en
+    // el initializer de useState porque en SSR no existe localStorage, y
     // resolverlo ahí causaría un mismatch de hidratación.
     /* eslint-disable react-hooks/set-state-in-effect */
     try {
-      const raw = sessionStorage.getItem(CARRITO_STORAGE_KEY);
-      setCarrito(raw ? (JSON.parse(raw) as CarritoStorage) : null);
+      setCarrito(leerCarrito());
     } catch {
       setCarrito(null);
     }
@@ -242,7 +241,7 @@ export default function CheckoutPage() {
       // El carrito NO se borra acá: si el pago falla o el cliente se
       // arrepiente en Flow, vuelve con su cotización intacta para
       // reintentar. Lo borra la página de confirmación al ver el pago
-      // aprobado (y sessionStorage muere solo si cierra la pestaña).
+      // aprobado (si no, el carrito guardado vence solo a los 7 días).
       //
       // Flow es un redirect simple por GET a la url que devuelve su API.
       window.location.href = dataPago.redirectUrl;

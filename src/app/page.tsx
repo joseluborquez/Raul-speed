@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { CARRITO_STORAGE_KEY, type ItemCotizacion } from "@/lib/carrito";
+import { useEffect, useState } from "react";
+import { guardarCarrito, leerCarrito, type ItemCotizacion } from "@/lib/carrito";
 import { calcularSobrecargoCarrito } from "@/lib/sobrecargoEnvio";
 import { useConfigFiltroEnvio } from "@/lib/useConfigFiltroEnvio";
 import { Carrito } from "./_components/Carrito";
@@ -17,6 +17,27 @@ export default function Home() {
   const [items, setItems] = useState<ItemCotizacion[]>([]);
   const [costoLogisticaClp, setCostoLogisticaClp] = useState(0);
   const configFiltro = useConfigFiltroEnvio();
+  // Hasta restaurar el carrito guardado no se escribe nada, para no pisarlo
+  // con el carrito vacío del primer render.
+  const [carritoRestaurado, setCarritoRestaurado] = useState(false);
+
+  useEffect(() => {
+    // localStorage no existe en SSR: se lee tras el mount para evitar un
+    // mismatch de hidratación.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    const guardado = leerCarrito();
+    if (guardado) {
+      setItems(guardado.items);
+      setCostoLogisticaClp(guardado.costoLogisticaClp);
+    }
+    setCarritoRestaurado(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  useEffect(() => {
+    if (!carritoRestaurado) return;
+    guardarCarrito({ items, costoLogisticaClp });
+  }, [items, costoLogisticaClp, carritoRestaurado]);
 
   function agregarAlCarrito(item: ItemCotizacion) {
     setItems((prev) => {
@@ -46,7 +67,7 @@ export default function Home() {
 
   function procederAlPago() {
     if (calcularSobrecargoCarrito(items, configFiltro).resultado === "alerta_whatsapp") return;
-    sessionStorage.setItem(CARRITO_STORAGE_KEY, JSON.stringify({ items, costoLogisticaClp }));
+    guardarCarrito({ items, costoLogisticaClp });
     router.push("/checkout");
   }
 
