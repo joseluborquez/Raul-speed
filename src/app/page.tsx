@@ -102,7 +102,7 @@ export default function Home() {
             <span className={styles.trustCheck}>✓</span> Repuestos 100% originales garantizados
           </span>
           <span className={styles.trustItem}>
-            <span className={styles.trustCheck}>✓</span> Entrega en 10-20 días hábiles
+            <span className={styles.trustCheck}>✓</span> Entrega en 15 a 30 días hábiles
           </span>
           <span className={styles.trustItem}>
             <span className={styles.trustCheck}>✓</span> Envío con seguimiento
