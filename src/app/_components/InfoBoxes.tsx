@@ -10,7 +10,7 @@ const PASOS_COMPRA = [
   },
   {
     titulo: "2️⃣ Importación ⚙️",
-    texto: "Tu repuesto viaja a Chile en 10 a 20 días hábiles.",
+    texto: "Tu repuesto viaja a Chile en 15 a 30 días hábiles.",
   },
   {
     titulo: "3️⃣ Verificación 📸",
